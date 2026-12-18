@@ -1,0 +1,81 @@
+---
+bibliography: refs.bib
+citeproc: false
+nocite: "@*"
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 1.5cm
+      y: 2.0cm
+    section-numbering: 1.1.a
+    mainfont: "Libertinus Serif"
+    fontsize: 11pt
+execute:
+  message: false
+  echo: false
+  warning: false  
+---
+
+```{r}
+#| label: librairies-and-load
+
+source("../src/01_initialisation.R")
+source("../src/04_import_fichier_nettoye.R")
+```
+
+```{=typst}
+#import "model.typ": project_template
+
+#show: body => project_template(
+  title: [Créer un rapport de projet\ avec Quarto et Typst],
+  team: [Équipe 8],
+  authors: ([Jean-Guy Badiane], [Serena Williams], [François Pignon], [Anne Hathaway]),
+  tutor: [Philippe Lucas],
+  project: [Projet Statistique de 1ère année - Année 2025-2026],
+  body
+)
+```
+
+
+## Introduction  {.unnumbered}
+
+- Je trouve un angle d'approche du sujet
+- Je cite des éléments de la bibliographie pour savoir ce qui a déjà été fait
+
+Comme le spécifie cet article [@prospect_theory], la Prospect Theory c'est cool.
+
+{{< pagebreak >}}
+
+
+## Partie 1
+
+La moyenne d'age est de `r mean(df$AGE)`.
+
+```{r}
+ggplot(df, aes(x = AGE)) +
+  geom_histogram(bins = 10, fill = "steelblue", color = "white") +
+  theme_minimal() +
+  labs(
+    title = "Distribution de l'âge",
+    x = "Âge",
+    y = "Effectif"
+  )
+```
+
+{{< pagebreak >}}
+
+
+## Partie 2
+
+### Sous partie 2.1
+
+
+### Sous partie 2.2
+
+
+{{< pagebreak >}}
+
+## Conclusion {.unnumbered}
+
+{{< pagebreak >}}
