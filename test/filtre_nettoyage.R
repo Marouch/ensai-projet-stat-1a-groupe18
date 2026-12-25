@@ -1,16 +1,15 @@
-library(dplyr)
-
+#comprendre la base de données
 df_net %>%
   distinct()
-
 str(df_net)
-
-df_uniques <- df_net %>%
-  select(where(~ n_distinct(.)==1))
-
-names(df_uniques)
 summary(df_net)
 
+#chercher si des doublons
+df_uniques <- df_net %>%
+  select(where(~ n_distinct(.)==1))
+names(df_uniques)
+
+#quartiles et valeurs extrêmes
 quartiles <- df_net %>%
   select(where(is.numeric)) %>%
   pivot_longer(everything(), names_to = "variable", 
@@ -24,3 +23,25 @@ quartiles <- df_net %>%
     Max = max(valeur, na.rm = TRUE)
   )
 quartiles
+
+#pourcentage de valeurs manquantes par colonne
+table_NA <- df_net %>%
+  summarise(across(
+    everything(),
+    list(
+      Nb_NA = ~ sum(is.na(.)),
+      Pourcentage_NA = ~ mean(is.na(.)) * 100
+    )
+  )) %>%
+  pivot_longer(
+    everything(),
+    names_to = c("Variable", ".value"),
+    names_pattern = "(.*)_(Nb_NA|Pourcentage_NA)"
+  )
+table_NA <- table_NA %>%
+  arrange(desc(Pourcentage_NA))
+table_NA
+
+#identifier les valeurs extrêmes/aberrantes
+
+  
