@@ -3,8 +3,6 @@
 # Ce script gère l'importation des données brutes depuis un bucket S3.
 # ==============================================================================
 
-library(aws.s3)
-
 # Configuration de l'accès S3
 BUCKET_NAME <- "id3210"
 S3_INPUT_FILE_PATH <- "diffusion/projet/input/stu_qqq.rds"

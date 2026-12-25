@@ -4,9 +4,19 @@
 # ==============================================================================
 
 # Nettoyage des données
-df <- df_raw |>
+df_net <- df_raw |>
   filter(CNT == "FRA") |> 
   select(where(~ !all(is.na(.x))))
+
+#standardisation des noms des données
+df_net <- clean_names(df_net)
+
+#Retirer les variables st251d08ja et st251d09ja
+df_net <- df_net %>% 
+  select(-c(st251d08ja, st251d09ja))
+
+
+
 
 # Exportation des données nettoyées vers S3
 MY_BUCKET <- "<votre_bucket>"
