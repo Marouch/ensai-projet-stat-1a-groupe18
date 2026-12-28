@@ -15,12 +15,9 @@ df_net <- clean_names(df_net)
 df_net <- df_net %>% 
   select(-c(st251d08ja, st251d09ja))
 
-
-
-
 # Exportation des données nettoyées vers S3
-MY_BUCKET <- "<votre_bucket>"
-FILE_KEY_OUT_S3 <- "<dossier>/<nom_fichier>.csv"
+MY_BUCKET <- "id3210"
+FILE_KEY_OUT_S3 <- "diffusion/projet/input/df_net.csv"
 
 aws.s3::s3write_using(
   df,
