@@ -4,10 +4,14 @@ df_net %>%
 str(df_net)
 summary(df_net)
 
-#chercher si des doublons
+#colonnes avec une unique valeur
 df_uniques <- df_net %>%
   select(where(~ n_distinct(.)==1))
-names(df_uniques)
+
+#chercher si des doublons dans les observations (auncune)
+df_doublons <- df_net %>%
+  count(across(everything())) %>%
+  filter(n > 1)
 
 #quartiles et valeurs extrêmes
 quartiles <- df_net %>%
@@ -16,13 +20,12 @@ quartiles <- df_net %>%
                values_to ="valeur") %>%
   group_by(variable) %>%
   summarise(
-    Min = min(valeur, na.RM = TRUE),
+    Min = min(valeur, na.rm = TRUE),
     Q1 = quantile(valeur, 0.25, na.rm = TRUE),
     mediane = median(valeur, na.rm = TRUE),
     Q3 = quantile(valeur, 0.75, na.rm = TRUE),
     Max = max(valeur, na.rm = TRUE)
   )
-quartiles
 
 #pourcentage de valeurs manquantes par colonne
 table_NA <- df_net %>%
@@ -41,7 +44,3 @@ table_NA <- df_net %>%
 table_NA <- table_NA %>%
   arrange(desc(Pourcentage_NA))
 table_NA
-
-#identifier les valeurs extrêmes/aberrantes
-
-  

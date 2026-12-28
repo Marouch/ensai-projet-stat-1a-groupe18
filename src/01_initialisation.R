@@ -3,6 +3,17 @@
 # Ce script configure l'environnement de travail.
 # ==============================================================================
 
+#installation des packages
+install.packages("aws.s3")
+install.packages("dplyr")
+install.packages("ggplot2")
+install.packages("lubridate")
+install.packages("readr")
+install.packages("rmarkdown")
+install.packages("stringr")
+install.packages("tidyr")
+install.packages("janitor")
+
 # Chargement des packages
 library(aws.s3)      # Client S3
 library(dplyr)       # Manipulation de dataframes
